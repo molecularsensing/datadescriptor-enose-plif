@@ -11,7 +11,7 @@ from utils.constants import ENOSE_ZONE_SENSOR, LOCATIONS, PLIF_USEFUL_BOUNDS
 from utils.combined_io import load_combined_csv
 
 COLORS = {"A": "#fc9272", "B": "#de2d26", "C": "#bcbddc", "D": "#756bb1"}
-SENSOR_LABELS = {"A": "Sensor 1", "B": "Sensor 5", "C": "Sensor 4", "D": "Sensor 8"}
+SENSOR_LABELS = {"A": "Sensor 5", "B": "Sensor 1", "C": "Sensor 8", "D": "Sensor 4"}
 DEFAULT_EXPERIMENTS = ["56", "57", "58", "59", "60", "61", "70", "71", "75", "76"]
 
 
@@ -28,7 +28,8 @@ def _plot_plif_enose(exp_id: str, loc_key: str, df) -> None:
         color = COLORS[zone]
         sensor_col = ENOSE_ZONE_SENSOR[zone]
         target_axes = ax_ab if zone in ["A", "B"] else ax_cd
-        target_axes[0].plot(df["time_s"], df[f"plif_{zone}"], c=color, label=f"Zone {zone}")
+        plif = df[df["plif_image"]]
+        target_axes[0].plot(plif["time_s"], plif[f"plif_{zone}"], c=color, label=f"Zone {zone}")
         target_axes[1].plot(df["time_s"], 1e6 * 1 / df[sensor_col], c=color, label=SENSOR_LABELS[zone])
         target_axes[0].set_ylim([0, 0.07])
         target_axes[1].set_xlim([196, 210])
